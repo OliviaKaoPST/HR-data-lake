@@ -65,3 +65,49 @@ model it in SQL, and let every report read from the same marts.
 - [ ] Data quality checks (freshness, uniqueness, referential integrity)
 - [ ] Power BI semantic model on MARTS
 - [ ] Cortex / natural-language querying on governed marts
+
+## Sample output (synthetic data, run in Snowflake)
+
+Pipeline: RAW → STAGING → MARTS (`dim_employee`, `mart_headcount_attrition`,
+`mart_hiring_funnel`), 438 active of 500 synthetic employees.
+
+### Headcount & attrition by department
+
+| Department | Active | Terminations (12m) | Attrition | Avg tenure (yrs) | Avg base (active) |
+|---|---:|---:|---:|---:|---:|
+| Operations | 102 | 2 | 1.8% | 2.92 | $151,029 |
+| People | 91 | 3 | 3.0% | 2.99 | $155,345 |
+| Finance | 87 | 1 | 1.1% | 2.64 | $156,901 |
+| Engineering | 79 | 4 | 4.1% | 2.51 | $152,113 |
+| Sales | 79 | 3 | 3.2% | 2.50 | $157,770 |
+
+Reading: Engineering attrition is highest even though its average base is not
+the lowest — the next question is where it concentrates (level, tenure band,
+manager), not a blanket pay increase.
+
+### Average days-to-fill (filled requisitions)
+
+| Department | Avg days-to-fill | Filled reqs |
+|---|---:|---:|
+| Finance | 56.9 | 13 |
+| People | 54.8 | 11 |
+| Sales | 48.3 | 13 |
+| Engineering | 47.1 | 9 |
+| Operations | 46.4 | 7 |
+
+Reading: Finance and People hiring runs slowest; the funnel mart shows which
+stage (application → interview → offer) each requisition stalls in.
+
+### Pay by level (active employees)
+
+| Level | Employees | Avg base | Min | Max |
+|---|---:|---:|---:|---:|
+| L3 | 101 | $97,038 | $80,832 | $113,958 |
+| L4 | 103 | $132,341 | $110,533 | $154,616 |
+| L5 | 125 | $170,609 | $141,206 | $196,842 |
+| L6 | 109 | $210,224 | $174,723 | $245,774 |
+
+### Span of control
+
+50 managers; widest span 14 direct reports (4 managers), narrowest 4.
+
